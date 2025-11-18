@@ -16,9 +16,11 @@
 <div id="cart-container" class="grid"></div>
 
 <script>
+    const API_URL = "https://assignment3-backend-latest-sfay.onrender.com";
+
     async function loadCart() {
         try {
-            const res = await fetch("http://localhost:8080/cart");
+            const res = await fetch(`${API_URL}/cart`);
             const cartItems = await res.json();
 
             const container = document.getElementById("cart-container");
@@ -27,7 +29,7 @@
             let total = 0;
 
             for (const item of cartItems) {
-                const productRes = await fetch(`http://localhost:8080/products/${item.productId}`);
+                const productRes = await fetch(`${API_URL}/products/${item.productId}`);
                 const product = await productRes.json();
 
                 total += product.price;
@@ -57,7 +59,7 @@
 
     async function removeItem(id) {
         try {
-            await fetch(`http://localhost:8080/cart/${id}`, {
+            await fetch(`${API_URL}/cart/${id}`, {
                 method: "DELETE"
             });
 
